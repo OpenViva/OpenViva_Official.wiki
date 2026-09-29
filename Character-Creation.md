@@ -1,30 +1,31 @@
-### Only Viva scripts included in the SDK are supported!
+### ⚠️ Only Viva scripts included in the SDK are supported!
 
-### Supported shaders:
-- lilToon 2.3.4 or later
-- Unity Toon Shader 0.15.1-preview or later for URP ([GitHub Link](https://github.com/Unity-Technologies/com.unity.toonshader/tree/release/0.15.1-preview))
+### Supported Shaders:
+* **lilToon:** version 2.3.4 or later
+* **Unity Toon Shader (URP):** version 0.15.1-preview or later ([GitHub Link](https://github.com/Unity-Technologies/com.unity.toonshader/tree/release/0.15.1-preview))
 
-### Step 1. Importing
-- To import your character, drag any model file into your Unity project
-- Drag the model from the Assets window into the scene Hierarchy window
+### Step 1: Importing
+1. To import your character, drag your model file into the **Project** window.
+2. Drag the model from the **Project** window into the **Hierarchy**.
 
-### Step 2. Set up Model
--❕The structure of your model should be:
+### Step 2: Set up Model
+❕ The model structure must follow this hierarchy:
 ```
-GameObject (where Animator component sits)
+GameObject (Containing the Animator component)
 ├── Armature
-├── Meshes
+└── Meshes
 ```
-1. Add "VivaDescriptor" component to the main GameObject
-2. Fill in the character Name, Author, Head Bone field, and other relevant info
+1. Add the **VivaDescriptor** component to the root GameObject.
+2. Fill in the **Name**, **Author**, **Head Bone** field, and other required information.
 
-### Step 3. Physics
-1. Adding cloth physics is an experimental feature and might change in the future (also, colliders are WIP rn)
-2. Create a new empty child object under your main GameObject and name it after the chain of bones that you want to add physics to
-3. Add a Physics Bone component to the new GameObject
-4. Drag the first bone in the chain; for example if your tail has `Tail1 > Tail2 > Tail3` then drag `Tail1` into the "Bone Transform" field
-- ❕ Now there should be green **(can be changed with Marker Color)** spheres connected with lines along the whole chain of bones
-5. Choose a Preset to import values that look good in game
+### Step 3: Physics
+1. **Note:** Cloth physics is an experimental feature and is subject to change. (Colliders are currently a Work in Progress).
+2. Create a new empty GameObject as a child of your main GameObject. Name it based on the bone chain you wish to apply physics to.
+3. Add a **Physics Bone** component to this new GameObject.
+4. Drag the first bone in the chain into the **Bone Transform** field. 
+   * *Example: If your tail chain is `Tail1 > Tail2 > Tail3`, drag `Tail1` into the field.*
+5. ❕ Once configured, green spheres should appear along the bone chain, connected by lines. (You can customize these via the **Marker Color** setting).
+6. Select a **Preset** to apply optimized physics values for in-game use.
 
 ### Step 4. Export
 1. When you are done editing, select the main object of your model and click **`VivaSDK > Character Exporter`** on the top menu of Unity
